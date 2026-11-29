@@ -1,12 +1,14 @@
 <div align="center">
+<img width="400" height="134" alt="azur_promilia_zh_tw_serif_white_glow" src="https://github.com/user-attachments/assets/06f82be7-47c0-474e-b9c7-fc4d14de0b62" />
+</div>
 
-# AZUPRO_JPTC
-**《藍色星原：旅謠》日服工具**
+<div align="center">
 
-<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/6cab5e2c-5af4-44b1-a4dc-7d834ad92681" />
+# 《藍色星原：旅謠》日服工具
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20JP%20Client-blue.svg)](#安裝與使用方式)
 [![Language](https://img.shields.io/badge/Localization-繁體中文%20(TC)-brightgreen.svg)](#關於本專案)
+[![Built](https://img.shields.io/badge/Built-Rust-orange)](#關於本專案)
 
 > *可將中文文本安裝至日服客戶端，涵蓋介面文字與遊戲主要文本，不含任何圖片。*
 
@@ -56,5 +58,5 @@
    ```
 
 ## Credits
-* 涉及許多問題，原始碼恕不提供。
-* 本專案並不直接提供遊戲原始資產，僅以 Patch 形式運作。遊戲中的所有資產傷或營運商所有，本人不擁有任何權利。
+* 遊戲中的所有資產傷或營運商所有，本人不擁有任何權利。
+* 因涉及許多問題，恕不提供本專案原始碼。工具內亦無任何遊戲資產。
