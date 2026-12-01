@@ -1,0 +1,43 @@
+/* 對話框（對應 desktop/frontend/dialogs.css） */
+.bridge-dialog { width: min(460px, 92vw); max-height: 90vh; overflow: auto; padding: 0; color: var(--text); background: var(--raised); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 20px 60px rgba(5, 8, 30, .5) }
+.bridge-dialog[open] { animation: rise .16s ease-out }
+@keyframes rise { from { opacity: 0; transform: translateY(6px) scale(.98) } }
+.bridge-dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(3px) }
+.bridge-dialog.picker { width: min(620px, 92vw) }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px 11px 18px; border-bottom: 1px solid var(--line-soft); background: linear-gradient(90deg, var(--lav-bg), transparent 70%) }
+.dialog-head h2 { font-size: var(--fs-lg) }
+.dialog-head h2::before { content: "✦"; color: var(--gold); font-size: 11px }
+.dialog-icon { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: var(--r-sm) }
+.dialog-icon svg { width: 16px; height: 16px }
+.dialog-icon:hover:enabled { color: var(--text); background: var(--hover); border-color: var(--line) }
+.notice-body { display: flex; gap: 12px; align-items: flex-start; padding: 20px 20px 18px; overflow-wrap: anywhere }
+.notice-body p { white-space: pre-wrap; line-height: 1.7; font-size: var(--fs-md); color: var(--text-2) }
+.notice-body > svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--blue) }
+.notice-body.warning > svg { color: var(--warn) }
+.notice-body.error > svg { color: var(--danger) }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line-soft); background: var(--sunken) }
+.dialog-actions .mini { min-width: 72px }
+.mini.accept { color: #fff; border-color: transparent; background: var(--btn-primary); box-shadow: 0 2px 10px rgba(var(--btn-primary-glow), .35) }
+.mini.accept:hover:enabled { color: #fff; border-color: transparent; background: var(--btn-primary); filter: brightness(1.08) }
+.mini.accept.danger { background: linear-gradient(100deg, #d9506f, #ec7c95); box-shadow: 0 2px 10px rgba(236, 100, 130, .35) }
+
+.picker-bar, .picker-tools, .picker-name { display: flex; gap: 8px; align-items: center; margin: 10px 16px }
+.picker input, .picker select { min-width: 0; height: 30px; padding: 0 10px; border-radius: var(--r-sm); background: var(--sunken); border: 1px solid var(--line-strong); color: var(--text) }
+.picker input { flex: 1; font-family: var(--font-mono); font-size: var(--fs-sm) }
+.picker-entries { height: clamp(110px, 34vh, 260px); overflow: auto; margin: 0 16px; background: var(--sunken); border: 1px solid var(--line); border-radius: 8px; padding: 4px }
+.picker-entries button { display: flex; gap: 9px; align-items: center; width: 100%; padding: 6px 10px; text-align: left; background: transparent; border: 0; border-radius: var(--r-sm); color: var(--text-2); font-size: var(--fs-sm) }
+.picker-entries button:hover { background: var(--hover); color: var(--text) }
+.picker-entries button.chosen { background: var(--lav-bg); color: var(--text); box-shadow: inset 2px 0 var(--lav) }
+.picker-entries svg { flex: none; width: 16px; height: 16px; color: var(--lav) }
+.picker-entries button:not(.dir) svg { color: var(--muted) }
+.picker-name { font-size: var(--fs-sm); color: var(--text-2) }
+.picker-entries p, .picker-error { margin: 10px; font-size: 13px }
+.picker-error { color: var(--danger); overflow-wrap: anywhere }
+
+.changelog { max-height: min(60vh, 28rem); overflow: auto; padding: 4px 20px 8px; line-height: 1.65 }
+.changelog section { position: relative; padding: 12px 0 12px 20px; border-left: 1px solid var(--line) }
+.changelog section::before { content: "✦"; position: absolute; left: -6px; top: 12px; font-size: 11px; line-height: 1; color: var(--lav); background: var(--raised) }
+.changelog section:first-child::before { color: var(--gold); text-shadow: 0 0 6px var(--gold) }
+.changelog h3 { font: 700 14px var(--font-mono); color: var(--text) }
+.changelog ul { margin: 4px 0 0; padding-left: 1.2em; color: var(--text-2); font-size: var(--fs-sm) }
+.changelog li + li { margin-top: 4px }

@@ -1,0 +1,35 @@
+{
+  "productName": "APText-JPTC",
+  "version": "0.2.5",
+  "identifier": "io.aptext.jptc",
+  "build": {
+    "beforeDevCommand": "npm run dev -- --port 1420 --strictPort",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "《藍色星原：旅謠》繁體中文化工具",
+        "width": 1080,
+        "height": 680,
+        "minWidth": 820,
+        "minHeight": 590
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset:"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+[package]
+name = "aptext-jptc"
+version = "0.2.5"
+edition = "2021"
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+[dependencies]
+tauri = { version = "2", features = [] }
+serde_json = { version = "1", features = ["preserve_order"] }
+csv = "1"
+# Match the compressed frames in the existing resource packs.
+zstd = "=0.13.3"
+zstd-safe = "=7.2.4"
+zstd-sys = { version = "=2.0.16", default-features = false }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+indexmap = { version = "2", features = ["serde"] }
+ttf-parser = "0.25"
+unity-asset-binary = "0.2"
+lz4 = "=1.26.0"
+lz4-sys = "=1.10.0"
+memmap2 = "0.9"
+memchr = "2"
+anyhash = { version = "0.1.4", features = ["spooky"] }
+crc32fast = "1"
+rayon = "1"
+tempfile = "3"
+dunce = "1"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+winreg = "0.56"
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem", "Win32_Security_Cryptography", "Win32_System_Environment", "Win32_System_Diagnostics_ToolHelp", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+self-replace = { version = "1", default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "native-tls"] }
+time = { version = "0.3", features = ["parsing"] }

@@ -1,0 +1,113 @@
+/* 結果／日誌、備份清單、關於頁 */
+.logs { flex: 1; min-height: 150px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px }
+.logs section { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden }
+h2 { display: flex; align-items: center; gap: 8px; font: 700 var(--fs-md) var(--font-serif); letter-spacing: .5px }
+h2 > svg { width: 16px; height: 16px; color: var(--lav); flex: none }
+h2 .count { margin-left: 2px; color: var(--muted); font: 400 var(--fs-xs) var(--font-mono) }
+.logs h2 { height: 42px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--line-soft) }
+.logs h2 .mini { margin-left: auto }
+.scroll { flex: 1; overflow: auto }
+
+table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums }
+th { position: sticky; top: 0; z-index: 1; background: var(--head); text-align: left; font-weight: 600; color: var(--muted); padding: 7px 12px; border-bottom: 1px solid var(--line-soft) }
+td { padding: 6px 12px; border-bottom: 1px solid var(--line-soft); overflow-wrap: anywhere; color: var(--text-2) }
+tbody tr:hover td { background: var(--hover) }
+td.path { font-family: var(--font-mono); font-size: 11.5px }
+td.num { text-align: right; font-family: var(--font-mono); color: var(--text) }
+td:last-child, th:last-child { white-space: nowrap; width: 1% }
+
+.entries { padding: 6px 14px; font: 12px/1.7 var(--font-mono); color: var(--text-2) }
+.entries p { display: flex; gap: 8px; overflow-wrap: anywhere }
+.entries time { flex: none; color: var(--lav) }
+.entries p.warn { color: var(--warn) }
+.entries p.err { color: var(--danger) }
+
+.empty { height: 100%; min-height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; color: var(--muted); font-size: 12px; font-family: var(--font-ui) }
+.empty::before { content: "✦"; font-size: 20px; color: var(--gold); opacity: .55 }
+
+/* 備份清單 */
+.history { padding: 12px 16px 0; display: flex; flex-direction: column }
+.history-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px }
+.slots { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--muted); font: var(--fs-xs) var(--font-mono) }
+.slots i { width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid var(--lav-line); background: transparent; margin: 0 2px }
+.slots i.on { background: var(--lav); border-color: var(--lav); box-shadow: 0 0 6px var(--lav) }
+.slots span { margin-left: 6px }
+.history table { border: 1px solid var(--line-soft); border-radius: 8px; overflow: hidden }
+.history th { background: var(--sunken) }
+.history tbody tr { cursor: pointer; transition: background var(--ease) }
+.history tbody tr.selected td { background: var(--lav-bg); color: var(--text) }
+.history tbody tr.selected td:first-child { box-shadow: inset 3px 0 var(--lav) }
+.history td:first-child { font-weight: 600 }
+.radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none }
+.radio input { appearance: none; margin: 0; width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--muted); display: grid; place-items: center; transition: border-color var(--ease) }
+.radio input::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lav); transform: scale(0); transition: transform var(--ease) }
+.radio input:checked { border-color: var(--lav) }
+.radio input:checked::after { transform: scale(1) }
+.radio input[type=checkbox] { border-radius: 4px }
+.radio input[type=checkbox]::after { content: "✓"; width: auto; height: auto; background: none; color: #fff; font-size: 10px; font-weight: 900 }
+.radio input[type=checkbox]:checked { background: var(--lav) }
+.radio input:disabled, .radio input:disabled + span { opacity: .45; cursor: default }
+.history-foot { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin: 12px -16px 0; padding: 12px 16px; border-top: 1px solid var(--line-soft); font-size: var(--fs-sm); color: var(--text-2) }
+.history-foot .options { display: flex; flex-direction: column; gap: 6px }
+.history .empty { min-height: 70px }
+.remove-backup:hover:enabled { color: var(--danger); border-color: var(--danger-line); background: var(--danger-bg) }
+
+/* 關於 */
+.about-brand { display: flex; align-items: center; gap: 18px; padding: 18px 22px; overflow: hidden }
+.about-brand::after { content: ""; position: absolute; right: -40px; top: -60px; width: 260px; height: 200px; pointer-events: none; background: radial-gradient(ellipse, var(--lav-bg), transparent 70%) }
+.crest { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #2b3a8a, #141a4a 75%); border: 1px solid var(--gold-line); box-shadow: 0 0 0 4px var(--lav-bg), 0 0 24px rgba(150, 160, 255, .35) }
+.crest img { width: 46px }
+.about-brand h2 { font: 700 21px var(--font-latin); letter-spacing: 1.5px }
+.about-brand p { color: var(--text-2); font: var(--fs-sm) var(--font-serif) }
+.ver-tags { display: flex; gap: 6px; margin: 8px 0 10px }
+.ver-tags .tag { font-family: var(--font-mono) }
+.about-version-actions { position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+.update-frequency { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: var(--fs-sm); color: var(--text-2); white-space: nowrap }
+select { height: 30px; padding: 0 10px; border-radius: var(--r-sm); background: var(--sunken); border: 1px solid var(--line-strong); color: var(--text) }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.steps section { position: relative; padding: 13px 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md) }
+.steps section + section::before { content: "✦"; position: absolute; left: -10px; top: 50%; transform: translate(-50%, -50%); color: var(--gold); font-size: 10px }
+.steps small { color: var(--lav); font: italic 600 var(--fs-xs) var(--font-latin); letter-spacing: 2px }
+.steps h3 { margin: 3px 0 4px; font: 700 14px var(--font-serif) }
+.steps p { color: var(--muted); font-size: 12px; line-height: 1.6 }
+.about-bottom { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; min-height: 0 }
+.about-bottom section { padding: 14px 18px; display: flex; flex-direction: column; gap: 8px }
+.about-bottom p { color: var(--text-2); font-size: var(--fs-sm); line-height: 1.7 }
+.risk { padding: 8px 12px; border-radius: var(--r-sm); color: var(--danger) !important; background: var(--danger-bg); border: 1px solid var(--danger-line) }
+.link-tile { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 12px; border-radius: 8px; text-align: left; font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); background: var(--sunken); border: 1px solid var(--line); transition: border-color var(--ease), background var(--ease) }
+.link-tile svg { width: 16px; height: 16px; color: var(--lav) }
+.link-tile svg:nth-child(2) { margin-left: auto; width: 14px; color: var(--muted) }
+.about-info { position: relative; z-index: 1; flex: 1; min-width: 0 }
+.about-version-actions .update-controls { margin-top: 0 }
+.about-version-actions .mini.sm { height: 30px; padding: 0 13px; font-size: 12px }
+.history-error { margin: 6px 0 0; color: var(--danger); font-size: var(--fs-sm); overflow-wrap: anywhere }
+.link-tile:hover:enabled { border-color: var(--blue-line); background: var(--hover); color: var(--text) }
+
+/* 最小視窗 820×590 */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 168px minmax(0, 1fr) }
+  aside { padding: 16px 10px 12px }
+  .brand { height: 66px }
+  nav button { padding: 9px 11px; font-size: 14px; gap: 9px }
+  .bubble { display: none }
+  main { padding: 14px 16px; gap: 10px }
+  .sky { width: 320px; height: 200px }
+  .form { padding: 12px 14px }
+  .actions { gap: 10px; padding: 10px 14px; min-height: 60px }
+  .actions .hint { display: none }
+  .logs { gap: 10px; min-height: 140px }
+  .history td { padding: 4px 10px }
+  .history-foot { padding: 8px 16px; margin-top: 8px }
+  .about-brand { padding: 12px 16px; gap: 14px }
+  .crest { width: 56px; height: 56px }
+  .crest img { width: 38px }
+  .ver-tags { margin: 5px 0 7px }
+  .steps { gap: 8px }
+  .steps section { padding: 9px 12px }
+  .steps p { line-height: 1.5 }
+  .about-bottom { gap: 10px }
+  .about-bottom section { padding: 10px 14px; gap: 6px }
+  .about-bottom p { line-height: 1.6 }
+  .update-frequency { margin-left: 0 }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
