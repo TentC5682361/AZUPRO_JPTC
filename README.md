@@ -15,6 +15,9 @@
 </div>
 
 ---
+<div align="center">
+<img width="676" height="444" alt="image" src="https://github.com/user-attachments/assets/62f6e348-4833-4dcb-8d8f-e6d33f401e96" />
+</div>
 
 > [!CAUTION]
 > **官方公平營運聲明**
@@ -24,7 +27,6 @@
 > 您應充分了解並自願承擔使用本工具可能帶來的所有風險。**若不接受請勿使用。**
 
 ---
-
 ## 關於本專案
 
 本專案提供日服繁體中文化 Patch 工具，讓玩家可在日服環境下以繁體中文遊玩。支援玩家間的資源互助，針對少數日服特規文本，亦會由工具內部機制進行對應處理。
