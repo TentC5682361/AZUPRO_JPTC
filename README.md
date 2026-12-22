@@ -7,7 +7,7 @@
 # 《藍色星原：旅謠》日服工具
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20JP%20Client-blue.svg)](#安裝與使用方式)
-[![Language](https://img.shields.io/badge/Localization-繁體中文%20(TC)-brightgreen.svg)](#關於本專案)
+[![Language](https://img.shields.io/badge/Version-0.2.11%20-brightgreen.svg)](https://github.com/TentC5682361/AZUPRO_JPTC/releases/tag/APTextBridge)
 [![Built](https://img.shields.io/badge/Built-Rust-orange)](#關於本專案)
 
 > *可將中文文本安裝至日服客戶端，涵蓋介面文字與遊戲主要文本，不含任何圖片。*
